@@ -45,9 +45,9 @@ func main() {
 	log.Println(vert + "Connecté à la base de données" + reset)
 
 	// * Routes du serveur web
-	r := chi.NewRouter()
-	r.Use(middleware.Logger)
-	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
+	router := chi.NewRouter()
+	router.Use(middleware.Logger)
+	router.Get("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("Hello World!"))
 	})
 
@@ -74,7 +74,9 @@ func main() {
 		log.Printf("%s#%s : %s %s", c.Pseudo, c.Tag, c.Rang, c.Details)
 	}
 
-	// ! Les ports sous 1024 sont reserves a root : sur :69, le serveur ne demarre pas avec un utilisateur normal
-	// TODO changer de port et verifier l'erreur renvoyee par ListenAndServe
-	http.ListenAndServe(":69", r)
+	// * Serveur web : le programme reste bloque ici jusqu'a Ctrl+C
+	log.Println(cyan + "Démarrage du serveur web sur http://localhost:6969" + reset)
+	if err := http.ListenAndServe(":6969", router); err != nil {
+		log.Fatalf(rouge+"Serveur web arrêté : %v"+reset, err)
+	}
 }
