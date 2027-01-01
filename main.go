@@ -5,6 +5,8 @@ import (
 	"log"
 	"os"
 
+	"rankstock/internal/comptes"
+
 	"github.com/jackc/pgx/v5"
 )
 
@@ -34,45 +36,25 @@ func main() {
 	log.Println(vert + "Connecté à la base de données" + reset)
 
 	// * Nombre total de comptes
-	var nb int
-	err = conn.QueryRow(ctx, "SELECT count(*) FROM comptes").Scan(&nb)
+	nb, err := comptes.Compter(ctx, conn)
 	if err != nil {
-		log.Fatalf(rouge+"Impossible de compter les comptes : %v"+reset, err)
+		log.Fatalf(rouge+"Erreur : %v"+reset, err)
 	}
-
 	log.Printf(cyan+"Comptes au total : %d"+reset, nb)
 
-	// * Nombre de comptes disponibles ($1 protege des injections SQL)
-	var nbDispo int
-	err = conn.QueryRow(ctx, "SELECT count(*) FROM comptes WHERE status = $1;", "disponible").Scan(&nbDispo)
+	// * Nombre de comptes disponibles
+	nbDispo, err := comptes.CompterDisponibles(ctx, conn)
 	if err != nil {
-		log.Fatalf(rouge+"Impossible de compter les comptes disponibles : %v"+reset, err)
+		log.Fatalf(rouge+"Erreur : %v"+reset, err)
 	}
-
 	log.Printf(cyan+"Comptes disponibles : %d"+reset, nbDispo)
 
 	// * Liste des comptes
-	rows, err := conn.Query(ctx, "SELECT pseudo, tag, rang FROM comptes ORDER BY creation_date, id;")
+	liste, err := comptes.Lister(ctx, conn)
 	if err != nil {
-		log.Fatalf(rouge+"Impossible de récupérer la liste des comptes : %v"+reset, err)
+		log.Fatalf(rouge+"Erreur : %v"+reset, err)
 	}
-	defer rows.Close()
-
-	for rows.Next() {
-		var pseudo string
-		var tag string
-		var rang string
-
-		err = rows.Scan(&pseudo, &tag, &rang)
-		if err != nil {
-			log.Fatalf(rouge+"Lecture d'un compte impossible : %v"+reset, err)
-		}
-
-		log.Printf("%s#%s : %s", pseudo, tag, rang)
-	}
-
-	// ! Next() renvoie aussi false en cas d'erreur, il faut donc verifier rows.Err() apres la boucle
-	if rows.Err() != nil {
-		log.Fatalf(rouge+"Lecture de la liste interrompue : %v"+reset, rows.Err())
+	for _, c := range liste {
+		log.Printf("%s#%s : %s", c.Pseudo, c.Tag, c.Rang)
 	}
 }
