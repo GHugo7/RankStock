@@ -41,7 +41,7 @@ func main() {
 	log.Printf("Comptes disponibles : %d", nbDispo)
 
 	// * Liste des comptes
-	rows, err := conn.Query(ctx, "SELECT pseudo, tag, rang FROM comptes ORDER BY creation_date asc;")
+	rows, err := conn.Query(ctx, "SELECT pseudo, tag, rang FROM comptes ORDER BY creation_date, id;")
 	if err != nil {
 		log.Fatalf("Impossible de récupérer la liste des comptes : %v", err)
 	}
