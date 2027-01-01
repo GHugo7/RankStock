@@ -25,4 +25,12 @@ func main() {
 	}
 
 	fmt.Println("Nombre de comptes ", nb)
+
+	var nb_dispo int
+	err = conn.QueryRow(ctx, "SELECT count(*) FROM comptes WHERE status = $1;", "disponible").Scan(&nb_dispo)
+	if err != nil {
+		log.Fatal("Requete ratee : ", err)
+	}
+
+	fmt.Println("Nombre de comptes disponible : ", nb_dispo)
 }
