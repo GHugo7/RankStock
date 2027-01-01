@@ -30,10 +30,11 @@ h
      postgres:17
    ```
 
-3. Attendre quelques secondes que la base démarre, puis créer les tables :
+3. Attendre quelques secondes que la base démarre, puis appliquer les migrations dans l'ordre :
 
    ```bash
    docker exec -i rankstock-db psql -h 127.0.0.1 -U postgres -d rankstock < migrations/001_init.sql
+   docker exec -i rankstock-db psql -h 127.0.0.1 -U postgres -d rankstock < migrations/002_details_compte.sql
    ```
 
 4. Créer le fichier `.env`, puis y remplacer `your_password` par le mot de passe choisi :
@@ -78,7 +79,7 @@ migrations/                   schéma de la base
 | Table | Contenu |
 |---|---|
 | `users` | utilisateurs, identifiés par leur compte Discord, avec un rôle (`admin`, `booster` ou `default`) |
-| `comptes` | comptes du stock, avec leur rang et leur statut |
+| `comptes` | comptes du stock, avec leur rang, leur statut et des détails libres |
 | `sessions` | périodes pendant lesquelles un booster joue sur un compte |
 | `parties` | parties jouées pendant une session |
 

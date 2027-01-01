@@ -1,0 +1,1 @@
+ALTER TABLE comptes ADD COLUMN details TEXT NOT NULL DEFAULT '';
