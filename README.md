@@ -45,12 +45,13 @@ h
 
 ## Lancement
 
-Le programme ne charge pas le `.env` tout seul, il faut le faire avant :
+Depuis la racine du projet :
 
 ```bash
-set -a; source .env; set +a
 go run .
 ```
+
+Le fichier `.env` est chargé automatiquement. Une variable déjà exportée dans le terminal garde la priorité sur celle du `.env`.
 
 En cas d'erreur `connection refused`, la base est probablement arrêtée :
 

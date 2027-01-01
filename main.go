@@ -8,6 +8,7 @@ import (
 	"rankstock/internal/comptes"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/joho/godotenv"
 )
 
 // * Couleurs des logs (codes ANSI)
@@ -27,7 +28,12 @@ func main() {
 
 	ctx := context.Background()
 
-	// ! DATABASE_URL doit etre definie (voir .env.example), Go ne charge pas le .env tout seul
+	// * Charge le .env du dossier courant, sans ecraser les variables deja exportees
+	if err := godotenv.Load(); err != nil {
+		log.Printf(jaune+"Fichier .env non chargé : %v"+reset, err)
+	}
+
+	// ! DATABASE_URL doit etre definie, dans le .env ou dans le terminal (voir .env.example)
 	conn, err := pgx.Connect(ctx, os.Getenv("DATABASE_URL"))
 	if err != nil {
 		log.Fatalf(rouge+"Connexion à la base impossible : %v"+reset, err)
