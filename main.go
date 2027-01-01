@@ -55,6 +55,6 @@ func main() {
 		log.Fatalf(rouge+"Erreur : %v"+reset, err)
 	}
 	for _, c := range liste {
-		log.Printf("%s#%s : %s", c.Pseudo, c.Tag, c.Rang)
+		log.Printf("%s#%s : %s %s", c.Pseudo, c.Tag, c.Rang, c.Details)
 	}
 }
