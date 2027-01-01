@@ -3,10 +3,13 @@ package main
 import (
 	"context"
 	"log"
+	"net/http"
 	"os"
 
 	"rankstock/internal/comptes"
 
+	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
 	"github.com/jackc/pgx/v5"
 	"github.com/joho/godotenv"
 )
@@ -41,6 +44,13 @@ func main() {
 	defer conn.Close(ctx)
 	log.Println(vert + "Connecté à la base de données" + reset)
 
+	// * Routes du serveur web
+	r := chi.NewRouter()
+	r.Use(middleware.Logger)
+	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte("Hello World!"))
+	})
+
 	// * Nombre total de comptes
 	nb, err := comptes.Compter(ctx, conn)
 	if err != nil {
@@ -63,4 +73,8 @@ func main() {
 	for _, c := range liste {
 		log.Printf("%s#%s : %s %s", c.Pseudo, c.Tag, c.Rang, c.Details)
 	}
+
+	// ! Les ports sous 1024 sont reserves a root : sur :69, le serveur ne demarre pas avec un utilisateur normal
+	// TODO changer de port et verifier l'erreur renvoyee par ListenAndServe
+	http.ListenAndServe(":69", r)
 }

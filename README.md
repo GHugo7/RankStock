@@ -4,7 +4,7 @@ Gestion d'un stock de comptes de jeu classés : les comptes, les boosters qui jo
 
 Écrit en Go, avec une base PostgreSQL.
 
-> Projet en cours de développement. Pour l'instant, le programme se connecte à la base, compte les comptes (au total et disponibles) et affiche la liste avec leur rang.
+> Projet en cours de développement. Pour l'instant, le programme se connecte à la base, compte les comptes (au total et disponibles) et affiche la liste avec leur rang. Un serveur web est en cours d'ajout.
 h
 ## Prérequis
 
@@ -70,7 +70,7 @@ Le fichier `.env` contient un mot de passe : il est ignoré par Git et ne doit j
 ## Structure
 
 ```
-main.go                       connexion à la base et affichage
+main.go                       connexion à la base, affichage et serveur web
 internal/comptes/comptes.go   requêtes SQL sur les comptes
 migrations/                   schéma de la base
 ```
