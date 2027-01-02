@@ -4,7 +4,7 @@ Gestion d'un stock de comptes de jeu classés : les comptes, les boosters qui jo
 
 Écrit en Go, avec une base PostgreSQL.
 
-> Projet en cours de développement. Pour l'instant, le programme se connecte à la base, compte les comptes (au total et disponibles) et affiche la liste avec leur rang. Il lance aussi un serveur web, qui n'affiche encore qu'un « Hello World! ».
+> Projet en cours de développement. Pour l'instant, le programme se connecte à la base, compte les comptes (au total et disponibles) et affiche la liste avec leur rang. Il lance aussi un serveur web, avec une page qui affiche cette liste.
 
 ## Prérequis
 
@@ -53,7 +53,7 @@ go run .
 
 Le fichier `.env` est chargé automatiquement. Une variable déjà exportée dans le terminal garde la priorité sur celle du `.env`.
 
-Le serveur web est ensuite accessible sur <http://localhost:6969>. `Ctrl+C` arrête le programme.
+Le serveur web est ensuite accessible sur <http://localhost:6969>, et la liste des comptes sur <http://localhost:6969/comptes>. `Ctrl+C` arrête le programme.
 
 En cas d'erreur `connection refused`, la base est probablement arrêtée :
 

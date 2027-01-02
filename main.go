@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -54,6 +55,20 @@ func main() {
 	router.Use(middleware.Logger)
 	router.Get("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("Hello World!"))
+	})
+
+	// * Page /comptes : liste des comptes en texte brut
+	router.Get("/comptes", func(w http.ResponseWriter, r *http.Request) {
+		liste, err := comptes.Lister(r.Context(), conn)
+		if err != nil {
+			// ! Le detail de l'erreur reste dans les logs, ne pas l'envoyer au visiteur
+			log.Printf(rouge+"Erreur : %v"+reset, err)
+			http.Error(w, "Impossible d'afficher les comptes", 500)
+			return
+		}
+		for _, c := range liste {
+			fmt.Fprintf(w, "%s#%s : %s %s\n", c.Pseudo, c.Tag, c.Rang, c.Details)
+		}
 	})
 
 	// * Nombre total de comptes
