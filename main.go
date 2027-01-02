@@ -68,8 +68,14 @@ func main() {
 		}
 
 		tmpl, err := template.ParseFiles("templates/comptes.html")
+		if err != nil {
+			log.Printf(rouge+"Erreur : %v"+reset, err)
+			http.Error(w, "Impossible d'afficher la page", 500)
+			return
+		}
+
 		if err := tmpl.Execute(w, liste); err != nil {
-			http.Error(w, err.Error(), http.StatusInternalServerError)
+			log.Printf(rouge+"Erreur : %v"+reset, err.Error())
 		}
 	})
 
