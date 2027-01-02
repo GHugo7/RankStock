@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[RankStock] - Comptes</title>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Pseudo</th>
+                <th scope="col">Tag</th>
+                <th scope="col">Rang</th>
+                <th scope="col">Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .}}
+            <tr>
+                <td>{{.Pseudo}}</td>
+                <td>{{.Tag}}</td>
+                <td>{{.Rang}}</td>
+                <td>{{.Details}}</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+</body>
+</html>

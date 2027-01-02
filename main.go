@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	"fmt"
+	"html/template"
 	"log"
 	"net/http"
 	"os"
@@ -59,15 +59,16 @@ func main() {
 
 	// * Page /comptes : liste des comptes en texte brut
 	router.Get("/comptes", func(w http.ResponseWriter, r *http.Request) {
-		liste, err := comptes.Lister(r.Context(), conn)
+		tmpl, err := template.ParseFiles("templates/comptes.html")
+
+		if err := tmpl.Execute(w, *r); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+		}
 		if err != nil {
 			// ! Le detail de l'erreur reste dans les logs, ne pas l'envoyer au visiteur
 			log.Printf(rouge+"Erreur : %v"+reset, err)
 			http.Error(w, "Impossible d'afficher les comptes", 500)
 			return
-		}
-		for _, c := range liste {
-			fmt.Fprintf(w, "%s#%s : %s %s\n", c.Pseudo, c.Tag, c.Rang, c.Details)
 		}
 	})
 
