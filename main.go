@@ -85,15 +85,6 @@ func main() {
 	}
 	log.Printf(cyan+"Comptes disponibles : %d"+reset, nbDispo)
 
-	// * Liste des comptes
-	liste, err := comptes.Lister(ctx, conn)
-	if err != nil {
-		log.Fatalf(rouge+"Erreur : %v"+reset, err)
-	}
-	for _, c := range liste {
-		log.Printf("%s#%s : %s %s", c.Pseudo, c.Tag, c.Rang, c.Details)
-	}
-
 	// * Serveur web : le programme reste bloque ici jusqu'a Ctrl+C
 	log.Println(cyan + "Démarrage du serveur web sur http://localhost:6969" + reset)
 	if err := http.ListenAndServe(":6969", router); err != nil {

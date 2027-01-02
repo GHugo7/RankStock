@@ -4,7 +4,7 @@ Gestion d'un stock de comptes de jeu classés : les comptes, les boosters qui jo
 
 Écrit en Go, avec une base PostgreSQL.
 
-> Projet en cours de développement. Pour l'instant, le programme se connecte à la base, compte les comptes (au total et disponibles) et affiche la liste avec leur rang. Il lance aussi un serveur web, avec une page qui affiche cette liste.
+> Projet en cours de développement. Pour l'instant, le programme se connecte à la base, compte les comptes (au total et disponibles), puis lance un serveur web avec une page qui affiche la liste des comptes et leur rang.
 
 ## Prérequis
 
