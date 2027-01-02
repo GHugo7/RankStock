@@ -74,6 +74,7 @@ Le fichier `.env` contient un mot de passe : il est ignoré par Git et ne doit j
 ```
 main.go                       connexion à la base, affichage et serveur web
 internal/comptes/comptes.go   requêtes SQL sur les comptes
+templates/                    pages HTML
 migrations/                   schéma de la base
 ```
 

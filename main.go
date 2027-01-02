@@ -57,18 +57,19 @@ func main() {
 		w.Write([]byte("Hello World!"))
 	})
 
-	// * Page /comptes : liste des comptes en texte brut
+	// * Page /comptes : tableau HTML des comptes
 	router.Get("/comptes", func(w http.ResponseWriter, r *http.Request) {
-		tmpl, err := template.ParseFiles("templates/comptes.html")
-
-		if err := tmpl.Execute(w, *r); err != nil {
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-		}
+		liste, err := comptes.Lister(r.Context(), conn)
 		if err != nil {
 			// ! Le detail de l'erreur reste dans les logs, ne pas l'envoyer au visiteur
 			log.Printf(rouge+"Erreur : %v"+reset, err)
 			http.Error(w, "Impossible d'afficher les comptes", 500)
 			return
+		}
+
+		tmpl, err := template.ParseFiles("templates/comptes.html")
+		if err := tmpl.Execute(w, liste); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
 		}
 	})
 
