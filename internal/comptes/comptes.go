@@ -5,7 +5,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 // Compte contient les infos d'un compte a afficher.
@@ -18,7 +18,7 @@ type Compte struct {
 }
 
 // Compter renvoie le nombre total de comptes.
-func Compter(ctx context.Context, conn *pgx.Conn) (int, error) {
+func Compter(ctx context.Context, conn *pgxpool.Pool) (int, error) {
 	var nb int
 	err := conn.QueryRow(ctx, "SELECT count(*) FROM comptes").Scan(&nb)
 	if err != nil {
@@ -29,7 +29,7 @@ func Compter(ctx context.Context, conn *pgx.Conn) (int, error) {
 }
 
 // CompterDisponibles renvoie le nombre de comptes au statut "disponible".
-func CompterDisponibles(ctx context.Context, conn *pgx.Conn) (int, error) {
+func CompterDisponibles(ctx context.Context, conn *pgxpool.Pool) (int, error) {
 	// * $1 protege des injections SQL
 	var nb int
 	err := conn.QueryRow(ctx, "SELECT count(*) FROM comptes WHERE status = $1", "disponible").Scan(&nb)
@@ -41,7 +41,7 @@ func CompterDisponibles(ctx context.Context, conn *pgx.Conn) (int, error) {
 }
 
 // Lister renvoie tous les comptes, du plus ancien au plus recent.
-func Lister(ctx context.Context, conn *pgx.Conn) ([]Compte, error) {
+func Lister(ctx context.Context, conn *pgxpool.Pool) ([]Compte, error) {
 	rows, err := conn.Query(ctx, "SELECT pseudo, tag, rang, details FROM comptes ORDER BY creation_date, id")
 	if err != nil {
 		return nil, fmt.Errorf("lister les comptes : %w", err)

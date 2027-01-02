@@ -10,7 +10,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
 )
 
@@ -37,11 +37,16 @@ func main() {
 	}
 
 	// ! DATABASE_URL doit etre definie, dans le .env ou dans le terminal (voir .env.example)
-	conn, err := pgx.Connect(ctx, os.Getenv("DATABASE_URL"))
+	conn, err := pgxpool.New(ctx, os.Getenv("DATABASE_URL"))
 	if err != nil {
+		log.Fatalf(rouge+"DATABASE_URL invalide : %v"+reset, err)
+	}
+	defer conn.Close()
+
+	// ! pgxpool.New ne verifie pas que la base repond, c'est Ping qui le fait
+	if err = conn.Ping(ctx); err != nil {
 		log.Fatalf(rouge+"Connexion à la base impossible : %v"+reset, err)
 	}
-	defer conn.Close(ctx)
 	log.Println(vert + "Connecté à la base de données" + reset)
 
 	// * Routes du serveur web
